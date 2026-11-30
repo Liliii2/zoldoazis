@@ -368,7 +368,7 @@ tipp = "🌱 Kellemes az idő, elég a szokásos ütemterv szerint öntözni.";
 }
 const doboz = document.getElementById("idojaras-doboz");
 if (doboz) {
-doboz.innerHTML = <strong>Aktuális hőmérséklet: homerseklet°C</strong><br>{tipp};
+doboz.innerHTML = `<strong>Aktuális hőmérséklet: ${homerseklet} °C</strong><br>${tipp}`;
 }
 })
 .catch(hiba => {
