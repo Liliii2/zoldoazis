@@ -349,3 +349,31 @@ window.addEventListener("scroll", function () {
         fejléc.classList.remove("elrejtve");
     }
 });
+
+  const apiUrl = "https://open-meteo.com";
+
+  // Lekérjük az adatokat az API-tól
+  fetch(apiUrl)
+    .then(valasz => valasz.json()) // Átalakítjuk olvasható formátumba
+    .then(adat => {
+      const homerseklet = adat.current_weather.temperature;
+      let tipp = "";
+
+      // Öntözési tanács a hőmérséklet alapján
+      if (homerseklet > 25) {
+        tipp = "☀️ Kánikula van! A kinti virágokat ma mindenképp locsold meg!";
+      } else if (homerseklet < 5) {
+        tipp = "❄️ Hideg van! A fagyérzékeny növényeket (pl. muskátli, leander) vidd védett helyre!";
+      } else {
+        tipp = "🌱 Kellemes az idő, elég a szokásos ütemterv szerint öntözni.";
+      }
+
+      // Megjelenítjük a weboldalon
+      document.getElementById("idojaras-doboz").innerHTML = 
+        `<strong>Aktuális hőmérséklet: ${homerseklet} °C</strong><br>${tipp}`;
+    })
+    .catch(hiba => {
+      document.getElementById("idojaras-doboz").innerHTML = "Nem sikerült betölteni az időjárást.";
+    });
+
+
