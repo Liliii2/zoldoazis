@@ -350,30 +350,41 @@ window.addEventListener("scroll", function () {
     }
 });
 
-  const apiUrl = "https://open-meteo.com";
+ // Csak betűk engedélyezése a név mezőben
+const nevMezo = kapcsolatForm.querySelector("input[type='text']");
 
-  // Lekérjük az adatokat az API-tól
-  fetch(apiUrl)
-    .then(valasz => valasz.json()) // Átalakítjuk olvasható formátumba
+if (nevMezo) {
+    nevMezo.addEventListener("input", function() {
+        this.value = this.value.replace(/[^A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű\s]/g, "");
+    });
+}
+
+// Időjárás API (Mátészalka koordinátáival)
+const apiUrl = "https://open-meteo.com";
+
+fetch(apiUrl)
+    .then(valasz => valasz.json())
     .then(adat => {
-      const homerseklet = adat.current_weather.temperature;
-      let tipp = "";
+        const homerseklet = adat.current_weather.temperature;
+        let tipp = "";
 
-      // Öntözési tanács a hőmérséklet alapján
-      if (homerseklet > 25) {
-        tipp = "☀️ Kánikula van! A kinti virágokat ma mindenképp locsold meg!";
-      } else if (homerseklet < 5) {
-        tipp = "❄️ Hideg van! A fagyérzékeny növényeket (pl. muskátli, leander) vidd védett helyre!";
-      } else {
-        tipp = "🌱 Kellemes az idő, elég a szokásos ütemterv szerint öntözni.";
-      }
+        if (homerseklet > 25) {
+            tipp = "☀️ Kánikula van! A kinti virágokat ma mindenképp locsold meg!";
+        } else if (homerseklet < 5) {
+            tipp = "❄️ Hideg van! A fagyérzékeny növényeket (pl. muskátli, leander) vidd védett helyre!";
+        } else {
+            tipp = "🌱 Kellemes az idő, elég a szokásos ütemterv szerint öntözni.";
+        }
 
-      // Megjelenítjük a weboldalon
-      document.getElementById("idojaras-doboz").innerHTML = 
-        `<strong>Aktuális hőmérséklet: ${homerseklet} °C</strong><br>${tipp}`;
+        const doboz = document.getElementById("idojaras-doboz");
+        if (doboz) {
+            doboz.innerHTML = `<strong>Aktuális hőmérséklet: ${homerseklet} °C</strong><br>${tipp}`;
+        }
     })
     .catch(hiba => {
-      document.getElementById("idojaras-doboz").innerHTML = "Nem sikerült betölteni az időjárást.";
+        const doboz = document.getElementById("idojaras-doboz");
+        if (doboz) {
+            doboz.innerHTML = "Nem sikerült betölteni az időjárást.";
+        }
     });
-
 
